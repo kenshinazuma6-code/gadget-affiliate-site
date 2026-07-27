@@ -5,6 +5,11 @@ import { markdownToHtml } from "@/lib/markdown";
 
 const POSTS_DIR = path.join(process.cwd(), "content", "posts");
 
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
 export interface PostMeta {
   slug: string;
   title: string;
@@ -15,6 +20,8 @@ export interface PostMeta {
   tags: string[];
   ogImage?: string;
   featured?: boolean;
+  // フロントマターの faq: [{ q, a }] を記事末尾のFAQ表示とFAQPage構造化データに使う
+  faq?: FaqItem[];
 }
 
 export interface Post extends PostMeta {
@@ -37,6 +44,7 @@ function readPostFile(slug: string): { meta: PostMeta; content: string } {
       tags: data.tags ?? [],
       ogImage: data.ogImage,
       featured: data.featured ?? false,
+      faq: data.faq,
     },
     content,
   };

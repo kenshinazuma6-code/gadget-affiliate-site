@@ -62,9 +62,27 @@ export default async function PostPage({
     },
   };
 
+  const faq = post.faq ?? [];
+
+  // FAQPageの構造化データは、下の「よくある質問」セクションと同じ内容を出力する
+  // （設問と回答がページ上に表示されていることがGoogleの要件のため）
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
       <JsonLd data={jsonLd} />
+      {faq.length > 0 && <JsonLd data={faqJsonLd} />}
 
       <div className="mb-6">
         <Link
@@ -103,6 +121,20 @@ export default async function PostPage({
         className="prose prose-gray max-w-none"
         dangerouslySetInnerHTML={{ __html: post.html }}
       />
+
+      {faq.length > 0 && (
+        <section className="prose prose-gray mt-12 max-w-none">
+          <h2>よくある質問</h2>
+          <dl>
+            {faq.map((item) => (
+              <div key={item.q} className="mb-4">
+                <dt className="font-bold text-gray-900">{item.q}</dt>
+                <dd className="mt-1 text-gray-700">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
     </article>
   );
 }
