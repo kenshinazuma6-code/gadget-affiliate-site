@@ -15,6 +15,8 @@ export async function generateMetadata({
   const { tag } = await params;
   const name = decodeURIComponent(tag);
   return {
+    // 中身の薄いページは検索対象から外し、記事に評価を集める（2026-12-20）
+    robots: { index: false, follow: true },
     title: `#${name}の記事一覧`,
     description: `「${name}」タグのITガジェット比較・レビュー記事一覧です。`,
   };

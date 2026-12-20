@@ -23,6 +23,8 @@ export async function generateMetadata({
   const result = bigFiveResults[type];
 
   return {
+    // 中身の薄いページは検索対象から外し、記事に評価を集める（2026-12-20）
+    robots: { index: false, follow: true },
     title: { absolute: `診断結果：${result.title}｜じぶん取扱説明書` },
     description: result.tagline,
     openGraph: {
