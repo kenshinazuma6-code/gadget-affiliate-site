@@ -34,6 +34,9 @@ yarn-error.log*
 .env*
 !.env*.example
 
+# microCMS から取得した記事
+/.cms-posts/
+
 # vercel
 .vercel
 

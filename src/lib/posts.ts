@@ -3,7 +3,11 @@ import path from "path";
 import matter from "gray-matter";
 import { markdownToHtml } from "@/lib/markdown";
 
-const POSTS_DIR = path.join(process.cwd(), "content", "posts");
+// microCMS から取得した記事（scripts/cms-pull.mjs）があればそちらを読む
+const CMS_DIR = path.join(process.cwd(), ".cms-posts");
+const POSTS_DIR = fs.existsSync(CMS_DIR)
+  ? CMS_DIR
+  : path.join(process.cwd(), "content", "posts");
 
 export interface FaqItem {
   q: string;

@@ -1,0 +1,15 @@
+{
+  "apiFields": [
+    { "fieldId": "title", "name": "タイトル", "kind": "text", "required": true },
+    { "fieldId": "description", "name": "説明文", "kind": "textArea", "required": true },
+    { "fieldId": "body", "name": "本文（Markdown）", "kind": "textArea", "required": true },
+    { "fieldId": "date", "name": "公開日", "kind": "date", "required": true },
+    { "fieldId": "updatedAt_", "name": "更新日", "kind": "date", "required": false },
+    { "fieldId": "category", "name": "カテゴリ", "kind": "text", "required": true },
+    { "fieldId": "tags", "name": "タグ（カンマ区切り）", "kind": "text", "required": false },
+    { "fieldId": "ogImage", "name": "OG画像URL", "kind": "text", "required": false },
+    { "fieldId": "featured", "name": "おすすめ", "kind": "boolean", "required": false },
+    { "fieldId": "faq", "name": "よくある質問", "kind": "textArea", "required": false }
+  ],
+  "customFields": []
+}

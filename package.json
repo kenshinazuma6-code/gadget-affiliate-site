@@ -4,6 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "cms:pull": "node scripts/cms-pull.mjs",
+    "cms:migrate": "node scripts/cms-migrate.mjs",
+    "prebuild": "node scripts/cms-pull.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
