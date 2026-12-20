@@ -14,11 +14,7 @@ export default function ContactPage() {
         当サイトに関するご質問・ご指摘・掲載依頼等がございましたら、以下のメールアドレスまでご連絡ください。
       </p>
       <p>
-        <a href="mailto:contact@example.com">contact@example.com</a>
-        <br />
-        <span className="text-sm text-gray-500">
-          （メールアドレスは仮のものです。実際の連絡先に変更してください）
-        </span>
+        <a href="mailto:gajettotongxin604@gmail.com">gajettotongxin604@gmail.com</a>
       </p>
     </div>
   );
